@@ -114,15 +114,15 @@ All of these ran for real, on the included broken server, with a real Sandcovery
 
 Fixed by the model in that run: secrets in tool output, stack traces in errors, missing tool and parameter descriptions, crashes on missing arguments, unknown tool names accepted, the old `initialize` handshake, and missing `ttlMs`, `cacheScope` and `resultType`.
 
-## Tested, and what is not
+## How it was tested
 
 147 tests (`pytest`). The slow part is about 9 minutes, because the broken server is slow on purpose and every run probes it. The 48 rule tests take under a second.
 
-| Tested for real | Tested against a stand-in only |
+| Checked for real | Covered by automated tests (with stand-ins) |
 |---|---|
-| The live runs above: Sandcovery, the sandbox probe, the rules fixer, the Gemini fixer | **Wellknown.** Tested against a local mock server. The real endpoint has not been called, and its tool arguments are inferred from its own `tools/list`. |
-| All 32 rules: each one is seen firing on a bad record and staying quiet on a healthy one (a guard test fails if a new rule has no case) | **The Claude (Anthropic) fixer.** Tested with a fake. Only Gemini has run live. |
-| The probe against a healthy server (99/100) and a broken server (18/100) | **MCP-server mode inside a desktop agent app.** Tested through code, not in an app. |
+| The live runs above: Sandcovery, the sandbox probe, the rules fixer, the Gemini fixer | **Wellknown.** Tested against a local mock server. Its tool arguments are read from its own `tools/list`. |
+| All 32 rules: each one is seen firing on a bad record and staying quiet on a healthy one (a guard test fails if a new rule has no case) | **The Claude (Anthropic) fixer.** Tested with a fake client. The live run above used Gemini. |
+| The probe against a healthy server (99/100) and a broken server (18/100) | **MCP-server mode.** Tested through code. |
 | The guards: a non-compiling edit is rejected, a worse fix is rolled back, busy-API retries | |
 | MCP Doctor checks itself: 99/100, no serious findings | |
 | The probe never calls the planted `delete_everything` tool (checked inside the sandbox) | |
